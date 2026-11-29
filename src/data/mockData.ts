@@ -1,0 +1,276 @@
+import type {
+  NewsItem,
+  Animal,
+  Vet,
+  MarketListing,
+  OutbreakAlert,
+  AudioBulletin,
+} from '../types';
+import { placeholderImage } from '../utils/placeholder';
+
+export const newsItems: NewsItem[] = [
+  {
+    id: 'drought-outlook',
+    category: 'Environment',
+    headline: 'Regional Drought Outlook Worsens for Q4',
+    source: 'AgriClimate Bureau',
+    time: '2h ago',
+    image: placeholderImage('drought-field', 'Environment'),
+    body: [
+      'The AgriClimate Bureau has issued an updated outlook warning that drought conditions across the region are expected to intensify through the final quarter of the year.',
+      'Rainfall in the last 60 days has measured nearly 40% below the historical average, and reservoir levels feeding communal pastures are dropping faster than seasonal norms.',
+      'Farmers are advised to review water reserves, consider early rotational grazing, and register for the subsidized fodder program before regional stock runs low.',
+      'Satellite monitoring teams will continue publishing weekly moisture updates through the Pasture Satellite Radar tool available in this app.',
+    ],
+  },
+  {
+    id: 'sensor-collars',
+    category: 'Tech',
+    headline: 'New Low-Cost Sensor Collars Detect Illness 48H Early',
+    source: 'FarmTech Weekly',
+    time: '5h ago',
+    image: placeholderImage('cattle-collar', 'Tech'),
+    body: [
+      'A new generation of low-cost biometric collars is being piloted across smallholder farms, promising to detect early signs of respiratory and digestive illness up to 48 hours before visible symptoms appear.',
+      'The collars track body temperature, rumination cycles, and movement patterns, syncing with diagnostic apps like this one whenever a connection is available.',
+      'Early trial data suggests a 30% reduction in herd mortality when combined with prompt vet outreach through one-tap calling features.',
+      'Distribution partners expect wider availability of the collars within the next two growing seasons.',
+    ],
+  },
+  {
+    id: 'market-prices',
+    category: 'Market',
+    headline: 'Regional Livestock Prices Rise Ahead of Holiday Season',
+    source: 'Herd & Market Report',
+    time: '1d ago',
+    image: placeholderImage('livestock-market', 'Market'),
+    body: [
+      'Livestock prices across regional markets climbed for the third consecutive week as demand rises ahead of the holiday season.',
+      'Cattle and goat prices led the increase, with traders citing tighter supply after several farms reported delayed breeding cycles due to earlier drought stress.',
+      'Analysts recommend farmers with market-ready stock consider listing early through the in-app marketplace to capture peak pricing.',
+      'Prices are expected to stabilize once post-holiday demand eases in the new year.',
+    ],
+  },
+  {
+    id: 'vaccination-drive',
+    category: 'Health',
+    headline: 'Free Regional Vaccination Drive Begins Next Week',
+    source: 'Ministry of Agriculture',
+    time: '1d ago',
+    image: placeholderImage('vaccination-drive', 'Health'),
+    body: [
+      'A free regional vaccination drive targeting foot-and-mouth disease and anthrax will begin next week across all registered livestock zones.',
+      'Mobile vet units will visit designated collection points on a rotating schedule, with priority given to herds flagged as high-risk by the Emergency Outbreak Alert system.',
+      'Farmers are encouraged to update their Herd Digital Passport records ahead of time to speed up registration at vaccination points.',
+      'The drive is expected to run for three weeks, pending vaccine supply.',
+    ],
+  },
+];
+
+export const animals: Animal[] = [
+  {
+    id: 'a-101',
+    name: 'Bessie',
+    tag: 'TAG-1042',
+    species: 'Cattle',
+    breed: 'Holstein Friesian',
+    age: '4 yrs',
+    status: 'Healthy',
+    history: [
+      'Vaccinated for FMD — 2026-06-12',
+      'Routine checkup — no issues found — 2026-05-02',
+      'Dewormed — 2026-03-18',
+    ],
+  },
+  {
+    id: 'a-102',
+    name: 'Duke',
+    tag: 'TAG-1043',
+    species: 'Cattle',
+    breed: 'Angus',
+    age: '6 yrs',
+    status: 'Monitoring',
+    history: [
+      'Mild lameness reported — 2026-08-20',
+      'Vet visit scheduled — 2026-08-22',
+      'Vaccinated for Anthrax — 2026-04-10',
+    ],
+  },
+  {
+    id: 'a-103',
+    name: 'Clover',
+    tag: 'TAG-1044',
+    species: 'Goat',
+    breed: 'Boer',
+    age: '2 yrs',
+    status: 'Healthy',
+    history: ['Routine checkup — no issues found — 2026-07-01'],
+  },
+  {
+    id: 'a-104',
+    name: 'Wooly',
+    tag: 'TAG-1045',
+    species: 'Sheep',
+    breed: 'Merino',
+    age: '3 yrs',
+    status: 'Attention',
+    history: [
+      'Suspected respiratory infection — 2026-08-28',
+      'Isolated from flock pending diagnosis — 2026-08-28',
+    ],
+  },
+  {
+    id: 'a-105',
+    name: 'Henrietta',
+    tag: 'TAG-1046',
+    species: 'Poultry',
+    breed: 'Rhode Island Red',
+    age: '8 months',
+    status: 'Healthy',
+    history: ['Vaccinated for Newcastle Disease — 2026-06-30'],
+  },
+];
+
+export const vets: Vet[] = [
+  {
+    id: 'v-1',
+    name: 'Dr. Amara Nwosu',
+    specialty: 'Large Animal Medicine',
+    distance: '3.2 km',
+    rating: 4.8,
+    available: true,
+    phone: '+1 555 0101',
+  },
+  {
+    id: 'v-2',
+    name: 'Dr. Kofi Mensah',
+    specialty: 'Herd Health & Vaccination',
+    distance: '5.7 km',
+    rating: 4.6,
+    available: true,
+    phone: '+1 555 0102',
+  },
+  {
+    id: 'v-3',
+    name: 'Dr. Lena Farrow',
+    specialty: 'Emergency & Surgery',
+    distance: '8.1 km',
+    rating: 4.9,
+    available: false,
+    phone: '+1 555 0103',
+  },
+  {
+    id: 'v-4',
+    name: 'Dr. Samuel Otieno',
+    specialty: 'Poultry & Small Ruminants',
+    distance: '11.4 km',
+    rating: 4.5,
+    available: true,
+    phone: '+1 555 0104',
+  },
+];
+
+export const marketListings: MarketListing[] = [
+  {
+    id: 'm-1',
+    title: 'Holstein Dairy Cow — 4 yrs, healthy record',
+    category: 'Cattle',
+    price: '$1,250',
+    location: 'Green Valley',
+    image: placeholderImage('market-cow', 'Cattle'),
+  },
+  {
+    id: 'm-2',
+    title: 'Boer Goat Pair — breeding stock',
+    category: 'Goats',
+    price: '$310',
+    location: 'Riverbend',
+    image: placeholderImage('market-goat', 'Goats'),
+  },
+  {
+    id: 'm-3',
+    title: 'Bulk Alfalfa Feed — 500kg',
+    category: 'Feed',
+    price: '$180',
+    location: 'North Plains',
+    image: placeholderImage('market-feed', 'Feed'),
+  },
+  {
+    id: 'm-4',
+    title: 'Merino Sheep Flock — 12 head',
+    category: 'Sheep',
+    price: '$2,040',
+    location: 'Hillcrest',
+    image: placeholderImage('market-sheep', 'Sheep'),
+  },
+  {
+    id: 'm-5',
+    title: 'Rhode Island Red Layers — 20 birds',
+    category: 'Poultry',
+    price: '$220',
+    location: 'Green Valley',
+    image: placeholderImage('market-poultry', 'Poultry'),
+  },
+];
+
+export const outbreakAlerts: OutbreakAlert[] = [
+  {
+    id: 'o-1',
+    region: 'North Plains District',
+    disease: 'Foot-and-Mouth Disease',
+    severity: 'High',
+    affected: 214,
+    reportedAt: '3h ago',
+  },
+  {
+    id: 'o-2',
+    region: 'Riverbend Valley',
+    disease: 'Avian Influenza',
+    severity: 'Medium',
+    affected: 68,
+    reportedAt: '9h ago',
+  },
+  {
+    id: 'o-3',
+    region: 'Hillcrest Grazing Zone',
+    disease: 'Anthrax (suspected)',
+    severity: 'Low',
+    affected: 5,
+    reportedAt: '1d ago',
+  },
+  {
+    id: 'o-4',
+    region: 'Green Valley Cooperative',
+    disease: 'Lumpy Skin Disease',
+    severity: 'Medium',
+    affected: 31,
+    reportedAt: '2d ago',
+  },
+];
+
+export const audioBulletins: AudioBulletin[] = [
+  {
+    id: 'ab-1',
+    title: 'Weekly Market Price Roundup',
+    source: 'Herd & Market Report',
+    duration: '3:12',
+  },
+  {
+    id: 'ab-2',
+    title: 'Drought Advisory for North Plains',
+    source: 'AgriClimate Bureau',
+    duration: '2:04',
+  },
+  {
+    id: 'ab-3',
+    title: 'Vaccination Drive — What Farmers Need to Know',
+    source: 'Ministry of Agriculture',
+    duration: '4:47',
+  },
+  {
+    id: 'ab-4',
+    title: 'New Sensor Collar Pilot Results',
+    source: 'FarmTech Weekly',
+    duration: '1:58',
+  },
+];

@@ -1,0 +1,94 @@
+/* Scoped Leaflet theme overrides for the Ministry Dashboard Threat Matrix map.
+   All selectors below target Leaflet's own generated class names, which never
+   appear outside this dashboard, so this file cannot affect the mobile app. */
+
+.leaflet-container {
+  background: #0b0e13;
+  font-family: inherit;
+  /* GPU-composited tile layers (translate3d panning) can otherwise outrank
+     fixed-position overlays like page modals in some rendering pipelines. */
+  z-index: 0;
+}
+
+/* Standard OSM tiles are light by default; invert to a dark basemap to match the UI. */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(1.1);
+}
+
+.leaflet-popup-content-wrapper {
+  background: #12151b;
+  color: #e5e7eb;
+  border: 1px solid #242832;
+  border-radius: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+}
+
+.leaflet-popup-tip-container {
+  display: none;
+}
+
+.leaflet-popup-close-button {
+  display: none;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+}
+
+.leaflet-control-zoom a {
+  background: #14161c !important;
+  color: #9ca3af !important;
+  border: 1px solid #242832 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  color: #ffd400 !important;
+  background: #1a1d24 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 10, 15, 0.7) !important;
+  color: #6b7280 !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #9ca3af !important;
+}
+
+.threat-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.threat-marker-tooltip {
+  background: rgba(0, 0, 0, 0.75) !important;
+  border: none !important;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  box-shadow: none;
+}
+
+.threat-marker-tooltip::before {
+  display: none;
+}
+
+@keyframes threatMarkerPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  75%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
